@@ -1,0 +1,16 @@
+{
+  "name": "handover-crew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Handover Crew - React website + Node admin backend",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c green,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "deploy": "npm run setup && npm run build && npm start"
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}
